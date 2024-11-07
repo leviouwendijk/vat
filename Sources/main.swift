@@ -1,4 +1,5 @@
 import Foundation
+import AppKit
 
 enum VAT {
     case vat
@@ -55,12 +56,34 @@ extension Double {
     }
 }
 
-import AppKit
-
 func copyToClipboard(_ text: String) {
     let pasteboard = NSPasteboard.general
     pasteboard.clearContents()
     pasteboard.setString(text, forType: .string)
+}
+
+enum Alignment {
+    case left
+    case right
+}
+
+protocol Alignable {
+    func align(_ side: Alignment,_ width: Int) -> String
+}
+
+extension String: Alignable {
+    func align(_ side: Alignment,_ width: Int) -> String {
+        let padding = max(0, width - self.count)
+
+        switch side {
+        case .left:
+            let paddedText = self + String(repeating: ".", count: padding)
+            return paddedText
+        case .right:
+            let paddedText = String(repeating: ".", count: padding) + self
+            return paddedText
+        }
+    }
 }
 
 func getVAT(_ amount: Double,_ vat: Int = 21) -> String {
