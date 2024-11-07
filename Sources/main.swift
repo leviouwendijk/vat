@@ -42,19 +42,31 @@ extension Int: ValueAddedTaxableInt {
     }
 }
 
+// Function to round a Double and return an Int
+func roundedToInt(_ value: Double) -> Int {
+    return Int(value.rounded())
+}
+
+// Extension to round double to specified decimal places
+extension Double {
+    func rounded(toPlaces places: Int) -> Double {
+        let divisor = pow(10.0, Double(places))
+        return (self * divisor).rounded() / divisor
+    }
+}
+
 func getVAT(_ amount: Double) -> String {
     var output = ""
-    output.append("Amount: \(amount)")
-    output.append("VAT: \(amount.vat(21, .vat))")
-    output.append("Revenue / (Cost): \(amount.vat(21, .revenue))")
+    output.append("Amount: \(amount.rounded(toPlaces: 2))\n")
+    output.append("VAT: \(amount.vat(21, .vat).rounded(toPlaces: 2))\n")
+    output.append("Revenue / (Cost): \(amount.vat(21, .revenue).rounded(toPlaces: 2))\n")
     return output
 }
 
 func run() {
-    print("")
     let args = CommandLine.arguments
 
-    guard args.count > 2 else {
+    guard args.count > 1 else {
         print("invalid arg")
         return
     }
@@ -64,7 +76,14 @@ func run() {
     } else {
         print("Could not parse argument to double")
     }
+}
+
+func main() {
+    print("")
+    run()
     print("")
 }
+
+main()
 
 
