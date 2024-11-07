@@ -55,11 +55,20 @@ extension Double {
     }
 }
 
+import AppKit
+
+func copyToClipboard(_ text: String) {
+    let pasteboard = NSPasteboard.general
+    pasteboard.clearContents()
+    pasteboard.setString(text, forType: .string)
+}
+
 func getVAT(_ amount: Double) -> String {
     var output = ""
     output.append("Amount: \(amount.rounded(toPlaces: 2))\n")
     output.append("VAT: \(amount.vat(21, .vat).rounded(toPlaces: 2))\n")
     output.append("Revenue / (Cost): \(amount.vat(21, .revenue).rounded(toPlaces: 2))\n")
+    copyToClipboard(output)
     return output
 }
 
