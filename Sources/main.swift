@@ -63,11 +63,11 @@ func copyToClipboard(_ text: String) {
     pasteboard.setString(text, forType: .string)
 }
 
-func getVAT(_ amount: Double) -> String {
+func getVAT(_ amount: Double,_ vat: Int = 21) -> String {
     var output = ""
     output.append("Amount: \(amount.rounded(toPlaces: 2))\n")
-    output.append("VAT: \(amount.vat(21, .vat).rounded(toPlaces: 2))\n")
-    output.append("Revenue / (Cost): \(amount.vat(21, .revenue).rounded(toPlaces: 2))")
+    output.append("VAT (\(vat)%): \(amount.vat(vat, .vat).rounded(toPlaces: 2))\n")
+    output.append("Revenue / (Cost): \(amount.vat(vat, .revenue).rounded(toPlaces: 2))")
     copyToClipboard(output)
     return output
 }
@@ -81,7 +81,11 @@ func run() {
     }
     
     if let amount = Double(args[1]) {
+        if let vat = Int(args[2]) {
+            print(getVAT(amount, vat))
+        } else {
         print(getVAT(amount))
+        }
     } else {
         print("Could not parse argument to double")
     }
