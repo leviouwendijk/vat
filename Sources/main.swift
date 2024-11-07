@@ -67,7 +67,7 @@ func getVAT(_ amount: Double) -> String {
     var output = ""
     output.append("Amount: \(amount.rounded(toPlaces: 2))\n")
     output.append("VAT: \(amount.vat(21, .vat).rounded(toPlaces: 2))\n")
-    output.append("Revenue / (Cost): \(amount.vat(21, .revenue).rounded(toPlaces: 2))\n")
+    output.append("Revenue / (Cost): \(amount.vat(21, .revenue).rounded(toPlaces: 2))")
     copyToClipboard(output)
     return output
 }
