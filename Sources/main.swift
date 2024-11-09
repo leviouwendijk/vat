@@ -104,7 +104,7 @@ func run() {
     }
     
     if let amount = Double(args[1]) {
-        if let vat = Int(args[2]) {
+        if args.count > 2, let vat = Int(args[2]) {
             print(getVAT(amount, vat))
         } else {
         print(getVAT(amount))
