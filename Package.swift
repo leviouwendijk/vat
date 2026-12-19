@@ -1,14 +1,37 @@
-// swift-tools-version: 6.0
-// The swift-tools-version declares the minimum version of Swift required to build this package.
+// swift-tools-version: 6.2
 
 import PackageDescription
 
 let package = Package(
     name: "vat",
+    platforms: [
+        .macOS(.v13)
+    ],
+    products: [
+        // `vat 121`: gross, VAT and net for an amount (21% by default)
+        .executable(
+            name: "vat",
+            targets: ["VATCLI"]
+        ),
+        .library(
+            name: "VAT",
+            targets: ["VAT"]
+        ),
+    ],
+    dependencies: [
+        .package(url: "https://github.com/swift-lco/Arguments.git", branch: "master"),
+    ],
     targets: [
-        // Targets are the basic building blocks of a package, defining a module or a test suite.
-        // Targets can depend on other targets in this package and products from dependencies.
+        // no dependencies: Decimal arithmetic only
+        .target(
+            name: "VAT"
+        ),
         .executableTarget(
-            name: "vat"),
+            name: "VATCLI",
+            dependencies: [
+                "VAT",
+                .product(name: "Arguments", package: "Arguments"),
+            ]
+        ),
     ]
 )

@@ -1,0 +1,15 @@
+{
+  "originHash" : "2f9c548d7dabab0337545726aef75e9ea135006ed9015e21b274c47661776e75",
+  "pins" : [
+    {
+      "identity" : "arguments",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/swift-lco/Arguments.git",
+      "state" : {
+        "branch" : "master",
+        "revision" : "2bda081993ca8d248718908ccc832e074a10232d"
+      }
+    }
+  ],
+  "version" : 3
+}

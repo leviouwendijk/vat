@@ -1,0 +1,9 @@
+import Executable;
+
+// No .deploy: installed through depaix (`depaix install vat`).
+let package: Package = .{
+    .distribute = .{
+        .products = ["vat"],
+        .summary = "Gross, VAT and net for an amount (21% by default); reads amounts from stdin too",
+    },
+};

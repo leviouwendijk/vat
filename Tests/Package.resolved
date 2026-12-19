@@ -1,0 +1,33 @@
+{
+  "originHash" : "cf474aefaa2c787cce71bb03aac40fd27fd999885b1aae8b36e245a4b0b7be63",
+  "pins" : [
+    {
+      "identity" : "arguments",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/swift-lco/Arguments.git",
+      "state" : {
+        "branch" : "master",
+        "revision" : "2bda081993ca8d248718908ccc832e074a10232d"
+      }
+    },
+    {
+      "identity" : "atomos",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/swift-lco/Atomos.git",
+      "state" : {
+        "branch" : "master",
+        "revision" : "857fa1b7d1975fe17d52e21c154f92ba5e696be3"
+      }
+    },
+    {
+      "identity" : "testing",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/swift-tooling/Testing.git",
+      "state" : {
+        "branch" : "master",
+        "revision" : "90e55bb1c86e782e33601d51771f271194e959d6"
+      }
+    }
+  ],
+  "version" : 3
+}
