@@ -1,16 +1,11 @@
 import Foundation
-import Testing
+import TestFlows
 import VAT
 
 @main
 enum VATTestCLI {
     static func main() async {
-        let output = ClosureTestTextOutput { text in
-            FileHandle.standardOutput.write(Data(text.utf8))
-        }
-        let reporter = PlainTextTestReporter(verbose: CommandLine.arguments.contains("--verbose"), output: output)
-        let result = await TestRunner.run(suite, sink: reporter)
-        Foundation.exit(result.isFailure ? 1 : 0)
+        await TestFlowCLI.run(suite)
     }
 
     static func decimal(_ text: String) -> Decimal {
